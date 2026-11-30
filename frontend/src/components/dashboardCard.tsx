@@ -260,7 +260,7 @@ export default function DashboardCard() {
                                         type="monotone"
                                         dataKey="totalSales"
                                         name="Total Sales"
-                                        stroke="#16a34a"
+                                        stroke="var(--color-primary)"
                                         strokeWidth={3}
                                         dot={{ r: 4 }}
                                         activeDot={{ r: 6 }}

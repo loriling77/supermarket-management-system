@@ -99,7 +99,7 @@ export default function Manufacture() {
 
 
     return (
-        <div className="home-container admin-page">
+        <div className="home-container admin-page directory-page">
             <aside className="home-sidebar">
                 <NavBar />
             </aside>

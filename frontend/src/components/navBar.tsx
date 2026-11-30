@@ -11,7 +11,8 @@ function Navbar() {
     return (
         <div className="sidebar">
             <div className="sidebar-logo">
-                <img src={supermarketLogo} alt="nav-logo" width={100} height={100} />
+                <img src={supermarketLogo} alt="" width={30} height={30} />
+                <span>Supermarket</span>
             </div>
 
             <nav className="sidebar-menu" aria-label="Admin navigation">
@@ -37,6 +38,7 @@ function Navbar() {
 
             <div className='logout-btn'>
                 <LogoutButton />
+                <span>Supermarket</span>
             </div>
         </div>
     );

@@ -102,10 +102,10 @@ body,
 .admin-login-info {
     margin-top: 24px;
     padding: 16px;
-    border: 1px solid #c9dfd1;
+    border: 1px solid var(--color-line);
     border-radius: 9px;
-    background: #f2faf5;
-    color: #244232;
+    background: var(--color-subtle);
+    color: var(--color-ink);
     font-size: 13px;
 }
 

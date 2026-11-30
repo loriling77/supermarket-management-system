@@ -110,6 +110,10 @@ export default function Login() {
                     </button>
                 </form>
 
+                <p className="register-link">
+                    New customer? <Link to="/register">Create an account</Link>, then sign in here.
+                </p>
+
                 <section className="admin-login-info" aria-labelledby="admin-login-heading">
                     <h2 id="admin-login-heading">Demo administrator account</h2>
                     <p>Use this account to explore the management dashboard.</p>
@@ -124,13 +128,6 @@ export default function Login() {
                         </div>
                     </dl>
                 </section>
-
-                <div className="register-link">
-                    <span>New to Supermarket? </span>
-                    <Link to="/register">
-                        Create an account
-                    </Link>
-                </div>
 
             </div>
         </AuthLayout>
