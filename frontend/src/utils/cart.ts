@@ -1,6 +1,6 @@
 import type { CartItem, Product } from "../types/types";
 
-export type CartProduct = Pick<Product, "id" | "productName" | "price" | "count">;
+export type CartProduct = Pick<Product, "id" | "productName" | "price" | "count" | "imageVersion">;
 
 export function addProductToCart(
     cart: CartItem[], product: CartProduct, quantity: number
@@ -21,6 +21,7 @@ export function addProductToCart(
         productId: product.id,
         productName: product.productName,
         unitPrice: product.price,
+        ...(product.imageVersion && { imageVersion: product.imageVersion }),
         quantity,
     }];
 }

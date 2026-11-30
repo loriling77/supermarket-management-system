@@ -31,6 +31,7 @@ namespace Supermarket.Api.Controllers
                 {
                     p.Id,
                     p.ProductName,
+                    p.ImageVersion,
                     p.Price,
                     p.Count,
                     p.CategoryId,
@@ -62,6 +63,7 @@ namespace Supermarket.Api.Controllers
                 {
                     p.Id,
                     p.ProductName,
+                    p.ImageVersion,
                     p.Price,
                     p.Count,
                     p.CategoryId,
@@ -76,6 +78,20 @@ namespace Supermarket.Api.Controllers
 
             return Ok(product);
         }
+
+        [HttpGet("{id:int}/image")]
+        [Authorize(Roles = "Admin,User")]
+        public async Task<IActionResult> GetImage(int id)
+        {
+            var bytes = await _context.Products.Where(p => p.Id == id)
+                .Select(p => p.ImageBytes).SingleOrDefaultAsync();
+            if (bytes is null) return NotFound();
+            return File(bytes, "image/jpeg");
+        }
+
+        private static bool IsJpeg(byte[] bytes) =>
+            bytes.Length >= 5 && bytes[0] == 0xff && bytes[1] == 0xd8 &&
+            bytes[2] == 0xff && bytes[^2] == 0xff && bytes[^1] == 0xd9;
 
         // [HttpGet("lowStock")]
         // [Authorize("admin")]
@@ -106,13 +122,13 @@ namespace Supermarket.Api.Controllers
             // Check whether the same product already exists
             var existingProduct = await _context.Products
                 .AsNoTracking()
-                .FirstOrDefaultAsync(p =>
+                .AnyAsync(p =>
                     p.ProductName.Trim().ToLower() == productName.ToLower() &&
                     p.ManufactureId == dto.ManufactureId &&
                     p.CategoryId == dto.CategoryId
                 );
 
-            if (existingProduct != null)
+            if (existingProduct)
             {
                 return Conflict(new
                 {
@@ -120,12 +136,17 @@ namespace Supermarket.Api.Controllers
                 });
             }
 
+            if (dto.ImageBytes is not null && !IsJpeg(dto.ImageBytes))
+                return BadRequest(new { message = "Please choose a valid product photo." });
+
             var product = new Product
             {
                 ProductName = productName,
                 ManufactureId = dto.ManufactureId,
                 CategoryId = dto.CategoryId,
                 Price = dto.Price,
+                ImageBytes = dto.ImageBytes,
+                ImageVersion = dto.ImageBytes is null ? null : Guid.NewGuid(),
                 Count = dto.Count
             };
 
@@ -167,11 +188,19 @@ namespace Supermarket.Api.Controllers
                 });
             }
 
+            if (dto.ImageBytes is not null && !IsJpeg(dto.ImageBytes))
+                return BadRequest(new { message = "Please choose a valid product photo." });
+
             product.ProductName = productName;
             product.ManufactureId = dto.ManufactureId;
             product.CategoryId = dto.CategoryId;
             product.Price = dto.Price;
             product.Count = dto.Count;
+            if (dto.ImageBytes is not null)
+            {
+                product.ImageBytes = dto.ImageBytes;
+                product.ImageVersion = Guid.NewGuid();
+            }
 
             await _context.SaveChangesAsync();
 

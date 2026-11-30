@@ -1,3 +1,4 @@
+import ProductPhoto from "./ProductPhoto";
 import RecordActions from "./RecordActions";
 
 import "../styles/productMenu.css";
@@ -41,7 +42,7 @@ export default function ProductMenu({
             <div className="product-menu">
                 <div className="product-menu-header">
                     <h2>Product inventory</h2>
-                    <p>View and manage your product inventory</p>
+                    <p>{filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}</p>
                 </div>
 
                 <div className="product-table-wrapper">
@@ -62,7 +63,10 @@ export default function ProductMenu({
                             {filteredProducts.map((product, index) => (
                                 <tr key={product.id}>
                                     <td>{index + 1}</td>
-                                    <td>{product.productName}</td>
+                                    <td><div className="inventory-product-name">
+                                        <ProductPhoto id={product.id} name={product.productName} version={product.imageVersion} />
+                                        <span>{product.productName}</span>
+                                    </div></td>
                                     <td>{product.manufactureName ?? "Unknown"}</td>
                                     <td>{product.categoryName ?? "Unknown"}</td>
                                     <td>{product.count}</td>

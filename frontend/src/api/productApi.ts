@@ -6,7 +6,7 @@ const API_URL = "/api/product";
 export type ProductRequest = Pick<
     Product,
     "productName" | "manufactureId" | "categoryId" | "price" | "count"
->;
+> & { imageBytes?: string };
 
 async function handleApiError(
     response: Response,
@@ -89,7 +89,7 @@ export async function addProduct(
 
 // PUT update product
 export async function updateProduct(
-    product: Product
+    product: ProductRequest & { id: number }
 ): Promise<void> {
     const response = await fetch(`${API_URL}/${product.id}`, {
         method: "PUT",

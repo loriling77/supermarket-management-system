@@ -17,7 +17,7 @@ export default function UserMenu({
 
                 <div className="product-menu-header">
                     <h2>Registered customers</h2>
-                    <p>View and manage your users</p>
+                    <p>{users.length} {users.length === 1 ? "customer" : "customers"}</p>
                 </div>
 
                 <div className="product-table-wrapper">
@@ -43,7 +43,10 @@ export default function UserMenu({
                                 users.map((user, index) => (
                                     <tr key={user.id}>
                                         <td>{index + 1}</td>
-                                        <td>{user.userName}</td>
+                                        <td><span className="customer-identity">
+                                            <span aria-hidden="true">{user.userName?.trim().slice(0, 1).toUpperCase()}</span>
+                                            {user.userName}
+                                        </span></td>
                                         <td>{user.email}</td>
 
                                         <td>

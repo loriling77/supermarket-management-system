@@ -2,6 +2,7 @@
 export interface Product {
     id: number;
     productName: string;
+    imageVersion?: string | null;
     manufactureId: number;
     manufactureName?: string | null;
     categoryId: number;
@@ -68,6 +69,7 @@ export interface RegisterRequest {
 export interface CartItem {
     productId: number;
     productName: string;
+    imageVersion?: string | null;
     unitPrice: number;
     quantity: number;
 }

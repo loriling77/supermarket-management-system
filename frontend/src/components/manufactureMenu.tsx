@@ -19,7 +19,7 @@ export default function ManufactureMenu({ manufactures, onSelectManufacture, onD
             <div className="product-menu">
                 <div className="product-menu-header">
                     <h2>Manufacturer directory</h2>
-                    <p>Supplier information and product origins</p>
+                    <p>{filteredManufactures.length} {filteredManufactures.length === 1 ? "supplier" : "suppliers"}</p>
                 </div>
 
                 <div className="product-table-wrapper">
@@ -42,7 +42,7 @@ export default function ManufactureMenu({ manufactures, onSelectManufacture, onD
                                     <td>{index + 1}</td>
                                     {/* <td>{manufacture.id}</td> */}
                                     <td>{manufacture.manufactureName}</td>
-                                    <td>{manufacture.productionLiscenseNumber}</td>
+                                    <td className="licence-number">{manufacture.productionLiscenseNumber}</td>
                                     <td>{manufacture.placeOfOrigin}</td>
                                     <td>
                                         <RecordActions name={manufacture.manufactureName} onUpdate={() => onSelectManufacture(manufacture)} onDelete={() => onDeleteManufacture(manufacture.id)} />

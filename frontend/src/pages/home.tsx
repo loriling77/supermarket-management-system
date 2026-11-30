@@ -9,6 +9,7 @@ import { useState, useEffect } from "react";
 import type { Product } from "../types/types";
 
 import {
+    type ProductRequest,
     getProducts,
     addProduct,
     updateProduct,
@@ -63,7 +64,7 @@ export default function Home() {
 
     // Add Product
     const handleAddProduct = async (
-        product: Omit<Product, "id">
+        product: ProductRequest
     ): Promise<void> => {
         try {
             setError("");
@@ -83,7 +84,7 @@ export default function Home() {
 
     // Save Product
     const handleSaveProduct = async (
-        updatedProduct: Product
+        updatedProduct: ProductRequest & { id: number }
     ): Promise<void> => {
         try {
             setError("");
@@ -142,7 +143,7 @@ export default function Home() {
                 </div>
 
                 {error && (
-                    <p role="alert" style={{ color: "red" }}>
+                    <p role="alert" style={{ color: "var(--color-error)" }}>
                         {error}
                     </p>
                 )}

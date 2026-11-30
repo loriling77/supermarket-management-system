@@ -1,6 +1,18 @@
+import { Tag } from "lucide-react";
+import dairy from "../assets/products/milk.webp";
+import bakery from "../assets/products/bread.webp";
+import produce from "../assets/products/tomatoes.webp";
+import pantry from "../assets/products/rice.webp";
+import fruit from "../assets/products/apples.webp";
+import vegetables from "../assets/products/broccoli.webp";
 import RecordActions from "./RecordActions";
 import type { Category } from '../types/types'
 import "../styles/productMenu.css";
+
+const categoryCovers = new Map([
+    ["dairy", dairy], ["bakery", bakery], ["produce", produce], ["pantry", pantry],
+    ["fruit", fruit], ["fruits", fruit], ["vegetables", vegetables],
+]);
 
 interface CategoryMenuProps {
     categories: Category[]
@@ -20,52 +32,28 @@ export default function CategoryMenu({ categories, onSelectCategory, onDeleteCat
             <div className="product-menu">
                 <div className="product-menu-header">
                     <h2>Category list</h2>
-                    <p>View and manage your categories</p>
+                    <p>{filteredCategories.length} {filteredCategories.length === 1 ? "category" : "categories"}</p>
                 </div>
-
-                <div className="product-table-wrapper">
-                    <table className="product-table">
-                        <thead>
-                            <tr>
-                                <th>No.</th>
-                                {/* <th>ID</th> */}
-                                <th>Category Name</th>
-                                <th>Detail</th>
-
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            {filteredCategories.map((category, index) => (
-                                <tr key={category.id}>
-                                    <td>{index + 1}</td>
-                                    {/* <td>{category.id}</td> */}
-                                    <td>{category.categoryName}</td>
-                                    <td>{category.detail}</td>
-                                    <td><RecordActions name={category.categoryName} onUpdate={() => onSelectCategory(category)} onDelete={() => onDeleteCategory(category.id)} /></td>
-
-                                </tr>
-
-
-                            ))}
-                            {filteredCategories.length === 0 && (
-                                <tr>
-                                    <td colSpan={4}>
-                                        No categories found
-                                    </td>
-                                </tr>
-                            )}
-
-
-
-
-
-
-
-                        </tbody>
-                    </table>
-                </div>
+                {filteredCategories.length === 0 && <p>No categories found</p>}
+                <ul className="category-directory">
+                    {filteredCategories.map(category => {
+                        const cover = categoryCovers.get(category.categoryName.trim().toLowerCase());
+                        return (
+                            <li key={category.id}>
+                                <div className="category-cover" aria-hidden="true">
+                                    {cover ? <img src={cover} alt="" loading="lazy" /> : <Tag size={32} />}
+                                </div>
+                                <div className="category-summary">
+                                    <h3>{category.categoryName}</h3>
+                                    <p>{category.detail}</p>
+                                    <RecordActions name={category.categoryName}
+                                        onUpdate={() => onSelectCategory(category)}
+                                        onDelete={() => onDeleteCategory(category.id)} />
+                                </div>
+                            </li>
+                        );
+                    })}
+                </ul>
             </div>
         </div>
     );

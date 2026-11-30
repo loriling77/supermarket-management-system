@@ -38,7 +38,6 @@ function Navbar() {
 
             <div className='logout-btn'>
                 <LogoutButton />
-                <span>Supermarket</span>
             </div>
         </div>
     );

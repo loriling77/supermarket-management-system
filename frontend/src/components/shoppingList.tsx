@@ -1,5 +1,6 @@
 import "../styles/productMenu.css";
 import { ShoppingBag, Trash2, ArrowRight } from "lucide-react";
+import ProductPhoto from "./ProductPhoto";
 import type { CartItem } from "../types/types";
 
 interface ShoppingListProps {
@@ -33,6 +34,7 @@ export default function ShoppingList({cart, onRemove, onPay, paying}: ShoppingLi
                     <ul className="user-order-cart-items" aria-label="Cart items">
                         {cart.map(item => (
                             <li key={item.productId}>
+                                <ProductPhoto id={item.productId} version={item.imageVersion} name={item.productName} />
                                 <div className="user-order-cart-item-info">
                                     <strong>{item.productName}</strong>
                                     <span>{item.quantity} × £{item.unitPrice.toFixed(2)}</span>

@@ -341,6 +341,12 @@ namespace Supermarket.Api.Migrations
                     b.Property<int>("Count")
                         .HasColumnType("int");
 
+                    b.Property<byte[]>("ImageBytes")
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<Guid?>("ImageVersion")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int>("ManufactureId")
                         .HasColumnType("int");
 

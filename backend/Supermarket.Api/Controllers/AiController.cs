@@ -52,6 +52,7 @@ public class AiController : ControllerBase
             .Select(p => new AiProductDto
             {
                 Id = p.Id,
+                ImageVersion = p.ImageVersion,
                 ProductName = p.ProductName,
                 Price = p.Price,
                 Count = p.Count
@@ -219,6 +220,7 @@ public class AiController : ControllerBase
                         new AiShoppingListItemDto
                         {
                             ProductId = product.Id,
+                            ImageVersion = product.ImageVersion,
                             ProductName = product.ProductName,
                             UnitPrice = product.Price,
                             Quantity = quantity,

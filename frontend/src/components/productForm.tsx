@@ -1,7 +1,7 @@
 
 import "../styles/productForm.css";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import type { SubmitEventHandler } from "react";
 
 import type {
@@ -13,10 +13,14 @@ import type {
 import { getManufactures } from "../api/manufactureApi";
 import { getCategories } from "../api/categoryApi";
 
+import type { ProductRequest } from "../api/productApi";
+import { encodeProductImage } from "../utils/productImage";
+import ProductPhoto from "./ProductPhoto";
+
 interface ProductFormProps {
-    onAddProduct: (product: Omit<Product, "id">) => Promise<void>;
+    onAddProduct: (product: ProductRequest) => Promise<void>;
     selectProduct: Product | null;
-    onSaveProduct: (product: Product) => Promise<void>;
+    onSaveProduct: (product: ProductRequest & { id: number }) => Promise<void>;
 }
 
 export default function ProductForm({
@@ -35,10 +39,24 @@ export default function ProductForm({
     const [price, setPrice] = useState("");
     const [count, setCount] = useState("");
 
+    const [imageFile, setImageFile] = useState<File | null>(null);
+    const [preview, setPreview] = useState("");
+    const fileInput = useRef<HTMLInputElement>(null);
+    useEffect(() => {
+        if (!imageFile) {
+            setPreview("");
+            return;
+        }
+        const url = URL.createObjectURL(imageFile);
+        setPreview(url);
+        return () => URL.revokeObjectURL(url);
+    }, [imageFile]);
+
     const [submitError, setSubmitError] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const hasUnsavedChanges = selectProduct !== null && (
+        imageFile !== null ||
         productName.trim() !== selectProduct.productName ||
         Number(manufactureId) !== selectProduct.manufactureId ||
         Number(categoryId) !== selectProduct.categoryId ||
@@ -101,7 +119,8 @@ export default function ProductForm({
         );
     };
 
-    const getProductData = () => ({
+    const getProductData = async (): Promise<ProductRequest> => ({
+        imageBytes: imageFile ? await encodeProductImage(imageFile) : undefined,
         productName: productName.trim(),
         manufactureId: Number(manufactureId),
         categoryId: Number(categoryId),
@@ -110,6 +129,8 @@ export default function ProductForm({
     });
 
     const clearForm = () => {
+        setImageFile(null);
+        if (fileInput.current) fileInput.current.value = "";
         setProductName("");
         setManufactureId("");
         setCategoryId("");
@@ -130,7 +151,7 @@ export default function ProductForm({
         setIsSubmitting(true);
 
         try {
-            await onAddProduct(getProductData());
+            await onAddProduct(await getProductData());
 
             clearForm();
 
@@ -163,7 +184,7 @@ export default function ProductForm({
         try {
             await onSaveProduct({
                 id: selectProduct.id,
-                ...getProductData()
+                ...await getProductData()
             });
 
         } catch (error) {
@@ -243,6 +264,23 @@ export default function ProductForm({
                             setSubmitError("");
                         }}
                     />
+                </div>
+
+                <div className="input-group">
+                    <label htmlFor="product-image">Upload the product image</label>
+                    <input id="product-image" type="file" ref={fileInput}
+                        accept="image/jpeg,image/png,image/webp" disabled={isSubmitting}
+                        aria-describedby="product-image-help"
+                        onChange={event => {
+                            setImageFile(event.target.files?.[0] ?? null);
+                            setSubmitError("");
+                        }} />
+                    <small id="product-image-help">Optional. Choose a JPG, PNG or WebP up to 10 MB.</small>
+                    <div className="product-image-preview">
+                        {preview ? <img src={preview} alt="Selected product photo" /> : selectProduct && (
+                            <ProductPhoto name={selectProduct.productName} id={selectProduct.id} version={selectProduct.imageVersion} />
+                        )}
+                    </div>
                 </div>
 
                 {/* Manufacture */}

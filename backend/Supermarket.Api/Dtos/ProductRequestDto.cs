@@ -5,6 +5,9 @@ namespace Supermarket.Api.Dtos;
 
 public class ProductRequestDto
 {
+    [MaxLength(1024 * 1024)]
+    public byte[]? ImageBytes { get; set; }
+
     [Required]
     public string ProductName { get; set; } = string.Empty;
     [Range(1, int.MaxValue)]

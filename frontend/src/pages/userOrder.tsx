@@ -170,6 +170,7 @@ export default function UserOrder() {
                     updatedCart.push({
                         productId: item.productId,
                         productName: item.productName,
+                        imageVersion: item.imageVersion,
                         unitPrice: item.unitPrice,
                         quantity: item.quantity,
                     });

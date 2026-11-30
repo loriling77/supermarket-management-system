@@ -104,7 +104,7 @@ export default function Category() {
 
                 </div>
                 {error && (
-                    <p role="alert" style={{ color: "red" }}>
+                    <p role="alert" style={{ color: "var(--color-error)" }}>
                         {error}
                     </p>
                 )}

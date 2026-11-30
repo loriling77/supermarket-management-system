@@ -16,7 +16,7 @@ body:has(.my-orders-dialog[open]) { overflow: hidden; }
 .my-orders-dialog::backdrop { background: rgb(22 39 26 / 38%); }
 .my-orders-header {
     display: flex; align-items: center; justify-content: space-between; gap: 18px;
-    flex-shrink: 0; padding: 24px; border-bottom: 1px solid #e4eadf; background: #fff;
+    flex-shrink: 0; padding: 24px; border-bottom: 1px solid #e4eadf; background: var(--color-surface);
 }
 .my-orders-heading { display: flex; align-items: center; gap: 13px; min-width: 0; }
 .my-orders-icon { display: inline-flex; padding: 11px; border-radius: 12px; background: #edf3e7; color: #53724a; }
@@ -26,10 +26,10 @@ body:has(.my-orders-dialog[open]) { overflow: hidden; }
     display: inline-flex; padding: 8px; background: #f2f5ee; border: 0; border-radius: 8px;
     color: #5d7155; cursor: pointer; flex-shrink: 0;
 }
-.my-orders-close:hover { background: #e3ecd9; }
+.my-orders-close:hover { background: var(--color-soft); }
 .my-orders-body { padding: 24px; overflow-y: auto; min-height: 0; overscroll-behavior: contain; }
 .my-orders-list { display: flex; flex-direction: column; gap: 12px; }
-.my-orders-order { border: 1px solid #dfe7d9; border-radius: 12px; background: #fff; overflow: hidden; }
+.my-orders-order { border: 1px solid #dfe7d9; border-radius: 12px; background: var(--color-surface); overflow: hidden; }
 .my-orders-order summary {
     display: grid; grid-template-columns: minmax(0,1fr) auto auto 17px; align-items: center; gap: 16px;
     padding: 18px; list-style: none; cursor: pointer;
@@ -39,11 +39,11 @@ body:has(.my-orders-dialog[open]) { overflow: hidden; }
 .my-orders-order-meta { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 .my-orders-order-meta strong { font-size: 14px; }
 .my-orders-order-meta time { color: #6a7865; font-size: 11px; }
-.my-orders-paid { padding: 5px 9px; border-radius: 6px; background: #e7f1df; color: #456b37; font-size: 11px; font-weight: 600; }
+.my-orders-paid { padding: 5px 9px; border-radius: 6px; background: var(--color-success-bg); color: var(--color-success); font-size: 11px; font-weight: 600; }
 .my-orders-amount { color: #385631; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.my-orders-chevron { color: #6b805e; transition: transform 0.15s ease; }
+.my-orders-chevron { color: var(--color-muted); transition: transform 0.15s ease; }
 .my-orders-order[open] .my-orders-chevron { transform: rotate(180deg); }
-.my-orders-detail { padding: 0 0 18px; border-top: 1px solid #edf1e8; }
+.my-orders-detail { padding: 0 0 18px; border-top: 1px solid var(--color-line); }
 .my-orders-table-wrapper { overflow-x: auto; }
 .my-orders-detail table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
 .my-orders-product-column { width: 40%; }
@@ -51,7 +51,7 @@ body:has(.my-orders-dialog[open]) { overflow: hidden; }
 .my-orders-quantity-column { width: 16%; }
 .my-orders-subtotal-column { width: 24%; }
 .my-orders-detail th { padding: 14px 10px; color: #65785b; font-size: 11px; font-weight: 600; line-height: 1.5; }
-.my-orders-detail td { padding: 14px 10px; border-top: 1px solid #edf1e8; color: #40543a; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.my-orders-detail td { padding: 14px 10px; border-top: 1px solid var(--color-line); color: #40543a; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 .my-orders-detail :is(th, td):nth-child(2), .my-orders-detail :is(th, td):last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .my-orders-detail :is(th, td):nth-child(3) { text-align: center; }
 .my-orders-detail :is(th, td):first-child { padding-left: 18px; }
@@ -60,11 +60,11 @@ body:has(.my-orders-dialog[open]) { overflow: hidden; }
 .my-orders-total strong { color: #34552c; }
 .my-orders-message { margin: 0; padding: 34px 12px; text-align: center; color: #607057; font-size: 13px; line-height: 1.6; }
 .my-orders-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.my-orders-empty svg { color: #78916a; }
+.my-orders-empty svg { color: var(--color-muted); }
 .my-orders-empty h3 { margin: 0; color: #3e5936; font-size: 17px; }
 .my-orders-empty p { margin: 0; }
 .my-orders-retry { display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; border: 0; border-radius: 8px; color: #3e6230; background: #e3efd9; font: inherit; cursor: pointer; }
-.my-orders-dialog button:focus-visible, .my-orders-dialog summary:focus-visible { outline: 2px solid #779667; outline-offset: -3px; }
+.my-orders-dialog button:focus-visible, .my-orders-dialog summary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -3px; }
 .my-orders-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 600px) {
     .my-orders-header { padding: 18px; gap: 10px; }

@@ -2,6 +2,7 @@
 export interface AiProduct {
     id: number;
     productName: string;
+    imageVersion?: string | null;
     price: number;
     count: number;
 }
@@ -9,6 +10,7 @@ export interface AiProduct {
 export interface AiShoppingListItem {
     productId: number;
     productName: string;
+    imageVersion?: string | null;
     unitPrice: number;
     quantity: number;
     availableStock: number;

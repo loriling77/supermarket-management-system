@@ -72,6 +72,7 @@ export default function AiChat({
     ]);
 
     const messagesEndRef = useRef<HTMLDivElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         if (open) {
@@ -338,6 +339,15 @@ export default function AiChat({
                             </div>
                         )}
 
+                        {messages.length === 1 && !input && (
+                            <button type="button" className="ai-starter"
+                                onClick={() => {
+                                    setInput("Can you make a shopping list for £20?");
+                                    inputRef.current?.focus();
+                                }}>
+                                Try a £20 shopping list
+                            </button>
+                        )}
                         <div ref={messagesEndRef} />
                     </div>
 
@@ -352,6 +362,7 @@ export default function AiChat({
                                 setInput(event.target.value)
                             }
                             placeholder="Ask about products..."
+                            ref={inputRef}
                             maxLength={500}
                         />
 
@@ -370,11 +381,12 @@ export default function AiChat({
                 className="ai-chat-toggle"
                 onClick={() => setOpen(previous => !previous)}
                 aria-label={
-                    open ? "Close assistant" : "Open assistant"
+                    open ? "Close assistant" : undefined
                 }
                 aria-expanded={open}
             >
                 {open ? <X size={24} aria-hidden="true" /> : <MessageSquare size={24} aria-hidden="true" />}
+                {!open && <span>Ask the AI assistant</span>}
             </button>
         </div>
     );

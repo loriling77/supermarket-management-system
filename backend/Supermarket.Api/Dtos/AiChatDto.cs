@@ -10,6 +10,7 @@ public class AiChatRequest
 public class AiProductDto
 {
     public int Id { get; set; }
+    public Guid? ImageVersion { get; set; }
     public string ProductName { get; set; } = string.Empty;
     public decimal Price { get; set; }
     public int Count { get; set; }
@@ -27,6 +28,7 @@ public class AiShoppingListItemDto
 {
     public int ProductId { get; set; }
 
+    public Guid? ImageVersion { get; set; }
     public string ProductName { get; set; }
         = string.Empty;
 

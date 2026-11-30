@@ -177,7 +177,7 @@ export default function DashboardCard() {
                     <DashboardStatCard
                         title="Total Sales"
                         value={
-                            salesError ? "Error" : totalSales === null ? "Loading..." : `${totalSales.toFixed(2)}`
+                            salesError ? "Error" : totalSales === null ? "Loading..." : totalSales.toLocaleString("en-GB", { style: "currency", currency: "GBP" })
                         }
                         icon={<CirclePoundSterling size={20} aria-hidden="true" />}
                     />

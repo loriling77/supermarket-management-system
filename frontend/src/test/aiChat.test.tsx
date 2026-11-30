@@ -15,12 +15,27 @@ async function openResult(response: AiChatResponse) {
     const add = vi.fn(() => true);
     const addAll = vi.fn(() => true);
     render(<AiChat onAddToCart={add} onAddAllToCart={addAll} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Open assistant' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ask the AI assistant' }));
     fireEvent.change(screen.getByPlaceholderText('Ask about products...'), { target: { value: 'Milk' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
     await screen.findByText('Here is milk');
     return { add, addAll };
 }
+
+it('lets shoppers edit a suggested question before sending it', async () => {
+    vi.mocked(sendAiMessage).mockResolvedValue({ reply: 'Here is your list', products: [], shoppingList: null });
+    render(<AiChat onAddToCart={vi.fn()} onAddAllToCart={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Ask the AI assistant' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Try a £20 shopping list' }));
+    const input = screen.getByRole('textbox');
+    expect(input).toHaveFocus();
+    expect(input).toHaveValue('Can you make a shopping list for £20?');
+    expect(sendAiMessage).not.toHaveBeenCalled();
+    fireEvent.change(input, { target: { value: 'Can you make a shopping list for £15?' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await screen.findByText('Here is your list');
+    expect(sendAiMessage).toHaveBeenCalledWith('Can you make a shopping list for £15?');
+});
 
 it('adds the chosen recommendation quantity and rejects quantities outside stock limits', async () => {
     const product = { id: 1, productName: 'Milk', price: 2.5, count: 5 };

@@ -104,3 +104,11 @@
 .admin-page .product-table th:last-child { background: #f0f4ec; }
 .admin-page .product-table td:last-child:not([colspan]) { background: #fff; }
 .admin-page .product-table tbody tr:hover td:last-child:not([colspan]) { background: #f4f7ef; }
+
+.inventory-product-name { display: flex; align-items: center; gap: 10px; }
+.inventory-product-name img, .product-image-preview img {
+    display: block; object-fit: cover; border-radius: 6px; border: 1px solid var(--color-line);
+}
+.inventory-product-name img { width: 40px; height: 40px; flex: none; }
+.product-image-preview img { width: 80px; height: 80px; }
+.product-image-preview:empty { display: none; }

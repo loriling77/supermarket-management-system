@@ -7,11 +7,11 @@
 }
 
 .valid-text {
-    color: #16a34a;
+    color: var(--color-success);
 }
 
 .invalid-text {
-    color: #dc2626;
+    color: var(--color-error);
 }
 
 /* Password visibility */
@@ -33,13 +33,13 @@
     transform: translateY(-50%);
     background: transparent;
     border: none;
-    color: #64748b;
+    color: var(--color-muted);
     font-size: 12px;
     cursor: pointer;
 }
 
 .toggle-password:hover {
-    color: #16a34a;
+    color: var(--color-success);
 }
 
 /* Password requirements */
@@ -47,15 +47,15 @@
     margin-top: 10px;
     padding: 12px;
     border-radius: 8px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: var(--color-subtle);
+    border: 1px solid var(--color-line);
 }
 
 .rules-title {
     font-size: 12px;
     font-weight: 600;
     margin: 0 0 8px;
-    color: #334155;
+    color: var(--color-text);
 }
 
 .rule {
@@ -72,11 +72,11 @@
 }
 
 .rule-valid {
-    color: #16a34a;
+    color: var(--color-success);
 }
 
 .rule-invalid {
-    color: #94a3b8;
+    color: var(--color-muted);
 }
 
 /* API errors */
@@ -86,9 +86,9 @@
     gap: 10px;
     padding: 12px;
     border-radius: 8px;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #dc2626;
+    background: var(--color-error-bg);
+    border: 1px solid var(--color-line);
+    color: var(--color-error);
     font-size: 13px;
 }
 
@@ -99,7 +99,7 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #dc2626;
+    background: var(--color-error);
     color: white;
     font-size: 12px;
     font-weight: bold;
@@ -112,7 +112,7 @@
     padding: 12px;
     margin-top: 10px;
 
-    background-color: #16a34a;
+    background-color: var(--color-primary);
     color: white;
 
     border: none;
@@ -126,11 +126,11 @@
 }
 
 .register-btn:hover:not(:disabled) {
-    background-color: #15803d;
+    background-color: var(--color-primary-hover);
 }
 
 .register-btn:active:not(:disabled) {
-    background-color: #166534;
+    background-color: var(--color-primary-hover);
 }
 
 .register-btn:disabled {
