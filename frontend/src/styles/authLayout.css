@@ -46,3 +46,4 @@
     .auth-page--register .auth-shell { padding-top: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .auth-page * { transition: none; } }
+.sign-in-retry-note { margin: 12px 0 0; color: var(--color-error); font-size: 14px; line-height: 1.5; }
